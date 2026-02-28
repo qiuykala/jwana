@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>احبك جوانا</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #ffe6f0; /* وردي فاتح */
+    font-family: Arial, sans-serif;
+    cursor: none;
+}
+
+.background-text {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    display: flex;
+    flex-wrap: wrap;
+    transform: rotate(-20deg);
+}
+
+.background-text span {
+    font-size: 40px;
+    color: #ff3399; /* وردي غامق */
+    margin: 20px;
+    white-space: nowrap;
+    transition: transform 0.3s;
+}
+
+.cursor-heart {
+    position: absolute;
+    font-size: 30px;
+    color: #ff3399;
+    pointer-events: none;
+    user-select: none;
+    animation: float 1s ease-out forwards;
+}
+
+@keyframes float {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-50px) scale(1.5); }
+}
+</style>
+</head>
+<body>
+
+<div class="background-text">
+<script>
+for (let i = 0; i < 200; i++) {
+    document.write("<span>احبك جوانا</span>");
+}
+</script>
+</div>
+
+<script>
+// تتبع الماوس ويطلع قلب عند الحركة
+document.addEventListener('mousemove', function(e){
+    const heart = document.createElement('div');
+    heart.className = 'cursor-heart';
+    heart.textContent = '❤️';
+    heart.style.left = e.pageX + 'px';
+    heart.style.top = e.pageY + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+});
+</script>
+
+</body>
+</html>
